@@ -19,6 +19,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+@app.get("/")
+def home():
+    return {
+        "message": "Credit Risk Prediction API is running!",
+        "docs": "/docs",
+        "prediction_endpoint": "/predict"
+    }
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['*'],
