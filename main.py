@@ -5,6 +5,7 @@ import joblib
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 
 ml_model = {} #{"model":"credit_risk_score.pkl"}
 
@@ -63,4 +64,11 @@ def predict(data : LoanApplication):
         "threshold": ml_model["threshold"],
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
-app.mount("/", StaticFiles(directory=".", html=True), name="static")
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/",
+    StaticFiles(directory=BASE_DIR / "static", html=True),
+    name="static"
+)
