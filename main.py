@@ -4,11 +4,11 @@ import pandas as pd
 import joblib
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from pathlib import Path
-from fastapi.responses import FileResponse
+
 
 ml_model = {} #{"model":"credit_risk_score.pkl"}
+
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -21,20 +21,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-@app.get("/")
-def home():
-    return {
-        "message": "Credit Risk Prediction API is running!",
-        "docs": "/docs",
-        "prediction_endpoint": "/predict"
-    }
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['*'],
     allow_methods=['*'],
     allow_headers=['*']
 )
+@app.get('/')
+def home():
+    return {
+        "message": "Credit Risk Prediction API is running!"
+    }
 
 #The only columns that user will see and provide inputs.
 class LoanApplication(BaseModel): #Pydantic Model (Validation)
@@ -51,6 +48,7 @@ class LoanApplication(BaseModel): #Pydantic Model (Validation)
     cb_person_cred_hist_length: int
 
 
+
 @app.post('/predict')
 def predict(data : LoanApplication):
     input_df = pd.DataFrame([data.dict()])
@@ -65,16 +63,3 @@ def predict(data : LoanApplication):
         "threshold": ml_model["threshold"],
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
-
-BASE_DIR = Path(__file__).resolve().parent
-
-@app.get("/")
-def home():
-    return FileResponse(BASE_DIR / "static" / "index.html")
-
-
-app.mount(
-    "/static",
-    StaticFiles(directory=BASE_DIR / "static"),
-    name="static"
-)

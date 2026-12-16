@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Credence — Credit Risk Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Credence home">
+      <span class="brand-mark">C</span><span>credence<span class="brand-dot">.</span></span>
+    </a>
+    <div class="top-meta"><span class="status-dot"></span> ML-powered assessment <span class="meta-divider">|</span> <span>Secure workspace</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> CREDIT INTELLIGENCE</div>
+      <h1>See the risk.<br><span>Make the right call.</span></h1>
+      <p class="intro-copy">Enter an applicant's details to estimate their credit default risk. Your assessment is powered by your machine learning model.</p>
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">✦</span><span>Instant prediction</span></div>
+        <div class="trust-item"><span class="trust-icon">⌁</span><span>Model-driven insights</span></div>
+        <div class="trust-item"><span class="trust-icon">◈</span><span>Clear risk signal</span></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="form-card">
+        <div class="card-heading">
+          <div><div class="section-kicker">NEW ASSESSMENT</div><h2>Applicant profile</h2><p>Complete the details below to run a prediction.</p></div>
+          <div class="step-badge"><span>01</span> / 01</div>
+        </div>
+        <form id="riskForm">
+          <div class="form-section">
+            <div class="form-section-title"><span class="section-number">01</span><div><h3>Personal details</h3><p>Basic applicant information</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Applicant age</span><div class="input-wrap"><input name="person_age" type="number" min="18" max="100" placeholder="e.g. 28" required /></div><small>Years</small></label>
+              <label class="field"><span>Annual income</span><div class="input-wrap prefix"><b>₹</b><input name="person_income" type="number" min="0" step="0.01" placeholder="e.g. 650000" required /></div><small>Annual gross income</small></label>
+              <label class="field"><span>Home ownership</span><div class="input-wrap"><select name="person_home_ownership" required><option value="" disabled selected>Select ownership</option><option>RENT</option><option>OWN</option><option>MORTGAGE</option><option>OTHER</option></select></div></label>
+              <label class="field"><span>Employment length</span><div class="input-wrap"><input name="person_emp_length" type="number" min="0" max="60" step="0.1" placeholder="e.g. 4.5" required /></div><small>Years employed</small></label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><span class="section-number">02</span><div><h3>Loan details</h3><p>Purpose and requested amount</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Loan intent</span><div class="input-wrap"><select name="loan_intent" required><option value="" disabled selected>Select loan purpose</option><option>PERSONAL</option><option>EDUCATION</option><option>MEDICAL</option><option>VENTURE</option><option>HOMEIMPROVEMENT</option><option>DEBTCONSOLIDATION</option></select></div></label>
+              <label class="field"><span>Loan grade</span><div class="input-wrap"><select name="loan_grade" required><option value="" disabled selected>Select grade</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div></label>
+              <label class="field"><span>Loan amount</span><div class="input-wrap prefix"><b>₹</b><input name="loan_amnt" type="number" min="1" step="0.01" placeholder="e.g. 150000" required /></div><small>Requested principal</small></label>
+              <label class="field"><span>Interest rate</span><div class="input-wrap suffix"><input name="loan_int_rate" type="number" min="0" max="100" step="0.01" placeholder="e.g. 11.5" required /><b>%</b></div><small>Annual interest rate</small></label>
+              <label class="field"><span>Loan-to-income ratio</span><div class="input-wrap"><input name="loan_percent_income" type="number" min="0" max="10" step="0.001" placeholder="e.g. 0.22" required /></div><small>Loan amount ÷ annual income (decimal)</small></label>
+            </div>
+          </div>
+
+          <div class="form-section last-section">
+            <div class="form-section-title"><span class="section-number">03</span><div><h3>Credit history</h3><p>Previous credit behaviour</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Previous default on file</span><div class="input-wrap"><select name="cb_person_default_on_file" required><option value="" disabled selected>Select status</option><option>N</option><option>Y</option></select></div><small>Use the model's expected Y / N encoding</small></label>
+              <label class="field"><span>Credit history length</span><div class="input-wrap"><input name="cb_person_cred_hist_length" type="number" min="0" max="80" step="1" placeholder="e.g. 6" required /></div><small>Years of credit history</small></label>
+            </div>
+          </div>
+          <div class="form-footer">
+            <p><span class="lock-icon">▣</span> Your inputs are sent to your local prediction API.</p>
+            <button type="submit" id="submitBtn"><span class="btn-label">Analyse credit risk</span><span class="btn-arrow">↗</span></button>
+          </div>
+          <div class="form-error" id="formError" role="alert"></div>
+        </form>
+      </div>
+
+      <aside class="result-card" id="resultCard">
+        <div class="result-top"><span class="result-label">PREDICTION OUTPUT</span><span class="live-pill"><i></i> READY</span></div>
+        <div class="result-empty" id="resultEmpty">
+          <div class="orbit"><div class="orbit-core">✧</div><span class="orbit-dot"></span></div>
+          <h3>Your result lives here</h3>
+          <p>Submit an applicant profile to see the model's estimated default probability and risk classification.</p>
+          <div class="empty-bottom"><span>◌</span> Awaiting applicant data</div>
+        </div>
+        <div class="result-content hidden" id="resultContent">
+          <div class="result-label small-label">RISK CLASSIFICATION</div>
+          <div class="risk-heading"><span id="riskIcon" class="risk-icon">✓</span><div><h2 id="riskTitle">Low Risk</h2><p id="riskSubtitle">Lower estimated default risk</p></div></div>
+          <div class="probability-block">
+            <div class="probability-head"><span>Default probability</span><strong id="probabilityValue">0%</strong></div>
+            <div class="meter"><div class="meter-fill" id="meterFill"></div><span class="threshold-marker" id="thresholdMarker"></span></div>
+            <div class="meter-labels"><span>0% probability</span><span>100%</span></div>
+          </div>
+          <div class="result-stats">
+            <div><span>Model threshold</span><strong id="thresholdValue">—</strong></div>
+            <div><span>Model decision</span><strong id="decisionValue">—</strong></div>
+          </div>
+          <div class="result-note" id="resultNote">This output is a model estimate, not a lending decision.</div>
+          <button class="reset-btn" id="resetBtn" type="button">＋ New assessment</button>
+        </div>
+        <div class="result-foot"><span>✦</span> Powered by your credit risk model</div>
+      </aside>
+    </section>
+    <footer><span> CREDENCE / CREDIT RISK INTERFACE</span><span>For analytical use only · Not financial advice</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
