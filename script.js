@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://credit-risk-model-1-0l30.onrender.com/predict";
 const GAUGE_ARC_LENGTH = 314.16;
 
 // DOM Elements
