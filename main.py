@@ -28,7 +28,9 @@ app.add_middleware(
     allow_headers=['*']
 )
 
-
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "Credit Risk API is running. Use POST /predict."}
 
 #The only columns that user will see and provide inputs.
 class LoanApplication(BaseModel): #Pydantic Model (Validation)
