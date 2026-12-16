@@ -27,11 +27,8 @@ app.add_middleware(
     allow_methods=['*'],
     allow_headers=['*']
 )
-@app.get('/')
-def home():
-    return {
-        "message": "Credit Risk Prediction API is running!"
-    }
+
+
 
 #The only columns that user will see and provide inputs.
 class LoanApplication(BaseModel): #Pydantic Model (Validation)
@@ -63,3 +60,4 @@ def predict(data : LoanApplication):
         "threshold": ml_model["threshold"],
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
+

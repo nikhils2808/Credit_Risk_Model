@@ -1,108 +1,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>Credence — Credit Risk Assessment</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Risk Underwriting Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Credence home">
-      <span class="brand-mark">C</span><span>credence<span class="brand-dot">.</span></span>
-    </a>
-    <div class="top-meta"><span class="status-dot"></span> ML-powered assessment <span class="meta-divider">|</span> <span>Secure workspace</span></div>
-  </header>
+    <!-- Institutional Financial Background Layer -->
+    <div class="fin-backdrop">
+        <div class="fin-grid"></div>
+        <div class="fin-glow glow-navy"></div>
+        <div class="fin-glow glow-gold"></div>
+    </div>
 
-  <main class="shell">
-    <section class="intro">
-      <div class="eyebrow"><span class="eyebrow-line"></span> CREDIT INTELLIGENCE</div>
-      <h1>See the risk.<br><span>Make the right call.</span></h1>
-      <p class="intro-copy">Enter an applicant's details to estimate their credit default risk. Your assessment is powered by your machine learning model.</p>
-      <div class="trust-row">
-        <div class="trust-item"><span class="trust-icon">✦</span><span>Instant prediction</span></div>
-        <div class="trust-item"><span class="trust-icon">⌁</span><span>Model-driven insights</span></div>
-        <div class="trust-item"><span class="trust-icon">◈</span><span>Clear risk signal</span></div>
-      </div>
-    </section>
-
-    <section class="workspace">
-      <div class="form-card">
-        <div class="card-heading">
-          <div><div class="section-kicker">NEW ASSESSMENT</div><h2>Applicant profile</h2><p>Complete the details below to run a prediction.</p></div>
-          <div class="step-badge"><span>01</span> / 01</div>
-        </div>
-        <form id="riskForm">
-          <div class="form-section">
-            <div class="form-section-title"><span class="section-number">01</span><div><h3>Personal details</h3><p>Basic applicant information</p></div></div>
-            <div class="field-grid">
-              <label class="field"><span>Applicant age</span><div class="input-wrap"><input name="person_age" type="number" min="18" max="100" placeholder="e.g. 28" required /></div><small>Years</small></label>
-              <label class="field"><span>Annual income</span><div class="input-wrap prefix"><b>₹</b><input name="person_income" type="number" min="0" step="0.01" placeholder="e.g. 650000" required /></div><small>Annual gross income</small></label>
-              <label class="field"><span>Home ownership</span><div class="input-wrap"><select name="person_home_ownership" required><option value="" disabled selected>Select ownership</option><option>RENT</option><option>OWN</option><option>MORTGAGE</option><option>OTHER</option></select></div></label>
-              <label class="field"><span>Employment length</span><div class="input-wrap"><input name="person_emp_length" type="number" min="0" max="60" step="0.1" placeholder="e.g. 4.5" required /></div><small>Years employed</small></label>
+    <!-- Top Institutional Navigation Bar -->
+    <nav class="topbar fade-in">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M3 3v18h18"/>
+                        <path d="M18 9l-5 5-4-4-3 3"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">CREDIT RISK & UNDERWRITING</span>
+                    <span class="brand-sub">Quantitative Risk Division &bull; Model v1.5</span>
+                </div>
             </div>
-          </div>
 
-          <div class="form-section">
-            <div class="form-section-title"><span class="section-number">02</span><div><h3>Loan details</h3><p>Purpose and requested amount</p></div></div>
-            <div class="field-grid">
-              <label class="field"><span>Loan intent</span><div class="input-wrap"><select name="loan_intent" required><option value="" disabled selected>Select loan purpose</option><option>PERSONAL</option><option>EDUCATION</option><option>MEDICAL</option><option>VENTURE</option><option>HOMEIMPROVEMENT</option><option>DEBTCONSOLIDATION</option></select></div></label>
-              <label class="field"><span>Loan grade</span><div class="input-wrap"><select name="loan_grade" required><option value="" disabled selected>Select grade</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div></label>
-              <label class="field"><span>Loan amount</span><div class="input-wrap prefix"><b>₹</b><input name="loan_amnt" type="number" min="1" step="0.01" placeholder="e.g. 150000" required /></div><small>Requested principal</small></label>
-              <label class="field"><span>Interest rate</span><div class="input-wrap suffix"><input name="loan_int_rate" type="number" min="0" max="100" step="0.01" placeholder="e.g. 11.5" required /><b>%</b></div><small>Annual interest rate</small></label>
-              <label class="field"><span>Loan-to-income ratio</span><div class="input-wrap"><input name="loan_percent_income" type="number" min="0" max="10" step="0.001" placeholder="e.g. 0.22" required /></div><small>Loan amount ÷ annual income (decimal)</small></label>
+            <div class="topbar-actions">
+                <label class="live-toggle" title="Automatically run prediction as you drag sliders">
+                    <input type="checkbox" id="liveModeToggle">
+                    <span class="toggle-track">
+                        <span class="toggle-thumb"></span>
+                    </span>
+                    <span class="toggle-label">Live Simulation</span>
+                </label>
             </div>
-          </div>
-
-          <div class="form-section last-section">
-            <div class="form-section-title"><span class="section-number">03</span><div><h3>Credit history</h3><p>Previous credit behaviour</p></div></div>
-            <div class="field-grid">
-              <label class="field"><span>Previous default on file</span><div class="input-wrap"><select name="cb_person_default_on_file" required><option value="" disabled selected>Select status</option><option>N</option><option>Y</option></select></div><small>Use the model's expected Y / N encoding</small></label>
-              <label class="field"><span>Credit history length</span><div class="input-wrap"><input name="cb_person_cred_hist_length" type="number" min="0" max="80" step="1" placeholder="e.g. 6" required /></div><small>Years of credit history</small></label>
-            </div>
-          </div>
-          <div class="form-footer">
-            <p><span class="lock-icon">▣</span> Your inputs are sent to your local prediction API.</p>
-            <button type="submit" id="submitBtn"><span class="btn-label">Analyse credit risk</span><span class="btn-arrow">↗</span></button>
-          </div>
-          <div class="form-error" id="formError" role="alert"></div>
-        </form>
-      </div>
-
-      <aside class="result-card" id="resultCard">
-        <div class="result-top"><span class="result-label">PREDICTION OUTPUT</span><span class="live-pill"><i></i> READY</span></div>
-        <div class="result-empty" id="resultEmpty">
-          <div class="orbit"><div class="orbit-core">✧</div><span class="orbit-dot"></span></div>
-          <h3>Your result lives here</h3>
-          <p>Submit an applicant profile to see the model's estimated default probability and risk classification.</p>
-          <div class="empty-bottom"><span>◌</span> Awaiting applicant data</div>
         </div>
-        <div class="result-content hidden" id="resultContent">
-          <div class="result-label small-label">RISK CLASSIFICATION</div>
-          <div class="risk-heading"><span id="riskIcon" class="risk-icon">✓</span><div><h2 id="riskTitle">Low Risk</h2><p id="riskSubtitle">Lower estimated default risk</p></div></div>
-          <div class="probability-block">
-            <div class="probability-head"><span>Default probability</span><strong id="probabilityValue">0%</strong></div>
-            <div class="meter"><div class="meter-fill" id="meterFill"></div><span class="threshold-marker" id="thresholdMarker"></span></div>
-            <div class="meter-labels"><span>0% probability</span><span>100%</span></div>
-          </div>
-          <div class="result-stats">
-            <div><span>Model threshold</span><strong id="thresholdValue">—</strong></div>
-            <div><span>Model decision</span><strong id="decisionValue">—</strong></div>
-          </div>
-          <div class="result-note" id="resultNote">This output is a model estimate, not a lending decision.</div>
-          <button class="reset-btn" id="resetBtn" type="button">＋ New assessment</button>
+    </nav>
+
+    <main class="container">
+        <header class="app-header fade-in">
+            <div class="badge">Enterprise Underwriting Terminal</div>
+            <h1>Borrower Default Risk Assessment</h1>
+            <p>Adjust applicant financial parameters via interactive sliders or direct inputs to evaluate calibrated default probability.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Interactive Application Form -->
+            <section class="card form-card slide-up" style="--delay: 0.08s;">
+                <div class="card-header">
+                    <div class="header-title-group">
+                        <h2>Applicant & Facility Parameters</h2>
+                        <span class="header-hint">11-Feature Calibrated XGBoost Pipeline</span>
+                    </div>
+                </div>
+
+                <form id="riskForm">
+                    <!-- Section 1: Borrower Profile -->
+                    <div class="form-section-title">01 &bull; Borrower Profile</div>
+                    <div class="input-grid">
+                        <!-- Age -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="person_age">Applicant Age (Yrs)</label>
+                                <input type="number" id="person_age" name="person_age" min="18" max="90" value="28" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="person_age" min="18" max="90" step="1" value="28">
+                            <div class="range-bounds"><span>18 yrs</span><span>90 yrs</span></div>
+                        </div>
+
+                        <!-- Annual Income -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="person_income">Annual Income ($)</label>
+                                <input type="number" id="person_income" name="person_income" min="5000" max="300000" step="500" value="65000" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="person_income" min="5000" max="300000" step="500" value="65000">
+                            <div class="range-bounds"><span>$5,000</span><span>$300,000</span></div>
+                        </div>
+
+                        <!-- Employment Length -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="person_emp_length">Tenure / Employment (Yrs)</label>
+                                <input type="number" id="person_emp_length" name="person_emp_length" min="0" max="45" step="0.5" value="4.0" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="person_emp_length" min="0" max="45" step="0.5" value="4.0">
+                            <div class="range-bounds"><span>0 yrs</span><span>45 yrs</span></div>
+                        </div>
+
+                        <!-- Home Ownership -->
+                        <div class="control-card select-card">
+                            <label for="person_home_ownership">Residential Status</label>
+                            <select id="person_home_ownership" name="person_home_ownership" required>
+                                <option value="RENT">Rent</option>
+                                <option value="MORTGAGE" selected>Mortgage</option>
+                                <option value="OWN">Own Outright</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Loan Specifics -->
+                    <div class="form-section-title">02 &bull; Credit Facility Terms</div>
+                    <div class="input-grid">
+                        <!-- Loan Amount -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="loan_amnt">Principal Amount ($)</label>
+                                <input type="number" id="loan_amnt" name="loan_amnt" min="500" max="50000" step="250" value="10000" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="loan_amnt" min="500" max="50000" step="250" value="10000">
+                            <div class="range-bounds"><span>$500</span><span>$50,000</span></div>
+                        </div>
+
+                        <!-- Interest Rate -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="loan_int_rate">Interest Rate (APR %)</label>
+                                <input type="number" id="loan_int_rate" name="loan_int_rate" min="5" max="28" step="0.05" value="10.50" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="loan_int_rate" min="5" max="28" step="0.05" value="10.50">
+                            <div class="range-bounds"><span>5.0%</span><span>28.0%</span></div>
+                        </div>
+
+                        <!-- Loan Intent -->
+                        <div class="control-card select-card">
+                            <label for="loan_intent">Facility Purpose</label>
+                            <select id="loan_intent" name="loan_intent" required>
+                                <option value="EDUCATION" selected>Education</option>
+                                <option value="MEDICAL">Medical</option>
+                                <option value="VENTURE">Venture Capital / Business</option>
+                                <option value="PERSONAL">Personal</option>
+                                <option value="DEBTCONSOLIDATION">Debt Consolidation</option>
+                                <option value="HOMEIMPROVEMENT">Home Improvement</option>
+                            </select>
+                        </div>
+
+                        <!-- Loan Grade -->
+                        <div class="control-card select-card">
+                            <label for="loan_grade">Internal Risk Grade</label>
+                            <select id="loan_grade" name="loan_grade" required>
+                                <option value="A" selected>Grade A (Prime)</option>
+                                <option value="B">Grade B</option>
+                                <option value="C">Grade C</option>
+                                <option value="D">Grade D</option>
+                                <option value="E">Grade E</option>
+                                <option value="F">Grade F</option>
+                                <option value="G">Grade G (High Yield / Risk)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Credit History & Ratio -->
+                    <div class="form-section-title">03 &bull; Bureau History & Debt Burden</div>
+                    <div class="input-grid">
+                        <!-- Loan Percent Income -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="loan_percent_income">
+                                    Debt-to-Income Ratio
+                                    <span class="auto-tag" id="autoRatioTag">Auto</span>
+                                </label>
+                                <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="1" step="0.01" value="0.15" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="loan_percent_income" min="0" max="1" step="0.01" value="0.15">
+                            <div class="range-bounds"><span>0.00</span><span>1.00</span></div>
+                        </div>
+
+                        <!-- Credit History Length -->
+                        <div class="control-card">
+                            <div class="control-header">
+                                <label for="cb_person_cred_hist_length">Bureau History (Yrs)</label>
+                                <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="1" max="35" step="1" value="5" required>
+                            </div>
+                            <input type="range" class="range-slider" data-target="cb_person_cred_hist_length" min="1" max="35" step="1" value="5">
+                            <div class="range-bounds"><span>1 yr</span><span>35 yrs</span></div>
+                        </div>
+
+                        <!-- Historical Default -->
+                        <div class="control-card select-card span-two">
+                            <label for="cb_person_default_on_file">Historical Default on Credit Bureau File</label>
+                            <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
+                                <option value="N" selected>No Prior Default Recorded (N)</option>
+                                <option value="Y">Yes — Historical Default on File (Y)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn-secondary" id="resetBtn">Reset Fields</button>
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <span class="btn-text">Run Underwriting Score</span>
+                            <span class="spinner hidden" id="btnSpinner"></span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Column: Prediction Results -->
+            <section class="card result-card slide-up" style="--delay: 0.16s;">
+                <div class="card-header">
+                    <h2>Risk Decision Summary</h2>
+                    <span class="status-dot" id="apiStatus" title="FastAPI Endpoint Status">Engine Ready</span>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="pulse-ring">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Ready for Risk Evaluation</h3>
+                    <p>Configure the borrower's parameters and click <strong>Run Underwriting Score</strong>, or toggle <strong>Live Simulation</strong> in the top bar.</p>
+                </div>
+
+                <!-- Error Banner -->
+                <div class="error-banner hidden" id="errorBanner"></div>
+
+                <!-- Active Result View -->
+                <div class="result-content hidden" id="resultContent">
+                    <!-- Animated Semi-Circle Gauge -->
+                    <div class="gauge-wrapper">
+                        <svg class="gauge-svg" viewBox="0 0 240 140">
+                            <path class="gauge-track" d="M 20 120 A 100 100 0 0 1 220 120" />
+                            <path class="gauge-fill" id="gaugeFill" d="M 20 120 A 100 100 0 0 1 220 120" />
+                            <line class="threshold-marker" id="thresholdLine" x1="120" y1="15" x2="120" y2="29" />
+                        </svg>
+                        <div class="gauge-readout">
+                            <span class="prob-value" id="probValue">0.0%</span>
+                            <span class="prob-label">Probability of Default (PD)</span>
+                        </div>
+                    </div>
+
+                    <!-- Verdict Badge -->
+                    <div class="verdict-box" id="verdictBox">
+                        <span class="verdict-title" id="verdictText">Low Risk</span>
+                        <span class="verdict-subtitle" id="verdictDesc">Probability is below the decision threshold.</span>
+                    </div>
+
+                    <!-- Metrics Breakdown -->
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Policy Cutoff</span>
+                            <span class="metric-val" id="thresholdVal">--</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Underwriting Flag</span>
+                            <span class="metric-val" id="binaryVal">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Threshold Comparison Bar -->
+                    <div class="comparison-bar-container">
+                        <div class="bar-labels">
+                            <span>0% PD</span>
+                            <span id="barThresholdLabel">Policy Cutoff</span>
+                            <span>100% PD</span>
+                        </div>
+                        <div class="comparison-track">
+                            <div class="comparison-fill" id="comparisonFill"></div>
+                            <div class="comparison-cutoff" id="comparisonCutoff"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        <div class="result-foot"><span>✦</span> Powered by your credit risk model</div>
-      </aside>
-    </section>
-    <footer><span> CREDENCE / CREDIT RISK INTERFACE</span><span>For analytical use only · Not financial advice</span></footer>
-  </main>
-  <script src="script.js"></script>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
